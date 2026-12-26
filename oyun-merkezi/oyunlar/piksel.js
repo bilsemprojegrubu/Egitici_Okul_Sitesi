@@ -301,7 +301,9 @@
     if (ust) de.style.setProperty("--ust-h", Math.ceil(ust.getBoundingClientRect().bottom) + "px");
     if (!sahne) return;
     var ye = g.pageYOffset || 0;
-    if (!tam && de.scrollHeight <= ih && de.scrollWidth <= iw) return; // zaten sığıyor
+    // yatay telefon: taşma olmasa da oyun alanını boş yere göre büyüt
+    var yatay = !tam && cv.length === 1 && iw > ih && ih <= 560;
+    if (!tam && !yatay && de.scrollHeight <= ih && de.scrollWidth <= iw) return; // zaten sığıyor
     var ek = tam ? 2 : 0;
     if (cv.length === 1) {
       var c = cv[0], cw = c.width, chh = c.height, dogal = c.getBoundingClientRect().width;
@@ -314,7 +316,7 @@
       var w = (ih - diger - ek - 8) * cw / chh + 8; // kenarlık 2x4px
       yanlar.forEach(function (el, i2) { el.style.display = yd[i2]; });
       var en = iw - (tam ? 8 : 24) - yanEn;
-      w = Math.min(w, en); if (!tam) w = Math.min(w, dogal);
+      w = Math.min(w, en); if (!tam && !yatay) w = Math.min(w, dogal);
       c.style.width = Math.floor(Math.max(90, w)) + "px";
     } else {
       var ch = sahne.children, wm = 1, j, cr, st;
