@@ -38,7 +38,7 @@
 .alt{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 .alt .sr{min-height:34px;align-items:center;flex-direction:row;justify-content:space-between}
 .ytip{font-size:.54rem;color:#a0aec0;text-align:center;line-height:1.2}
-@media (max-width:699px){
+@media (max-width:559px), (max-width:699px) and (orientation:portrait), (max-width:699px) and (min-height:561px){
   .oyunalan{flex-direction:column;align-items:center}
   .yan{width:100%;max-width:860px}
   .ic{display:grid;grid-template-columns:1fr 1fr}
@@ -1112,7 +1112,7 @@
     for (pass = 0; pass < 2; pass++) {
       var topAbs = oa.getBoundingClientRect().top + (window.pageYOffset || 0), below = 0;
       ["ipucu", "padyer", "paneller"].forEach(function (id) { var e = document.getElementById(id); if (!e || e.hidden) return; if (getComputedStyle(e).display === "none") return; below += e.offsetHeight + 10; });
-      var availH = ih - topAbs - below - 12, availW = sah.clientWidth - 24, cwid, pw = 0, wide = vw >= 700;
+      var availH = ih - topAbs - below - 12, availW = sah.clientWidth - 24, cwid, pw = 0, wide = vw >= 700 || (vw >= 560 && vw > ih && ih <= 560);
       if (mod === 1) {
         if (wide) { pw = Math.max(210, Math.min(290, Math.round(availW * .27))); cwid = Math.min(availW - pw - 8, (availH - bw) * VW / VH + bw); }
         else { cwid = Math.min(availW, (Math.max(100, availH - 200) - bw) * VW / VH + bw); }
